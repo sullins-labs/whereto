@@ -60,9 +60,9 @@ EXISTENCE_EXCEPTIONS = {
                           "unlike violent_per_100k, nothing here says the data is "
                           "unobtainable, only that it hasn't been built yet. The "
                           "per-county interface already handles the absence honestly "
-                          "-- site/index.html renders 'not reported' via the "
-                          "stateLeanKnown flag rather than showing a fabricated "
-                          "number. If a state-policy extractor is ever built, this "
+                          "-- site/app.js scores the county vote alone and says "
+                          "state laws aren't covered, rather than showing a "
+                          "fabricated number. If a state-policy extractor is ever built, this "
                           "line should be deleted, not extended.",
 }
 

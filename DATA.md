@@ -17,3 +17,14 @@ Both sit behind swappable adapters in `etl/sources/` for exactly
 this reason. If this project is ever monetised, those two need
 replacing with commercially-licensed equivalents before anything
 ships.
+
+The page also loads `site/data/geography.json`, built by
+`scripts/build_geography.py`:
+
+- **Census county boundaries** (through us-atlas) and **Natural Earth**:
+  public domain.
+- **Terrain Tiles on AWS**: open elevation data, mostly USGS 3DEP and SRTM in
+  the U.S. Attribution required.
+- **ESA WorldCover 2021**: CC BY 4.0. (c) ESA WorldCover project 2021 /
+  Contains modified Copernicus Sentinel data (2021) processed by the ESA
+  WorldCover consortium.

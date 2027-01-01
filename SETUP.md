@@ -76,21 +76,28 @@ repo holds a deployed copy at `public/whereto/` which is generated, never
 hand-edited. Anything edited there is lost on the next sync.
 
 That boundary exists because the two copies had already diverged once: the
-deployed copy grew the theme toggle, the back link and `theme-tokens.css`
+deployed copy grew its own theming and a back link
 while `site/` did not. Those changes now live here, where the pipeline that
 keeps changing the app can also change its markup.
 
-Three files cross the boundary, and only in this direction:
+Five files cross the boundary, and only in this direction:
 
 | From this repo | To `public/whereto/` | Changes when |
 |---|---|---|
 | `site/index.html` | `index.html` | the app changes |
-| `site/theme-tokens.css` | `theme-tokens.css` | the theming changes |
+| `site/app.css` | `app.css` | the look changes |
+| `site/app.js` | `app.js` | the scoring or behavior changes |
+| `site/data/geography.json` | `data/geography.json` | `scripts/build_geography.py` is rerun |
 | `data/dist/places.json` | `data/places.json` | every ETL run |
 
-Both presentation files are written to be portable, so they work served from
-a domain root or from a subpath: `theme-tokens.css` is linked relatively and
-the back link is an absolute URL to `sullinslabs.com`.
+The app's own files are linked relatively, so they work from a subpath. The
+font (`/fonts/instrument-sans-latin-wght-normal.woff2`), the home link and the
+privacy link point at the root of sullinslabs.com, which already serves them.
+Served anywhere else, the page falls back to Arial.
+
+To run it locally, serve a folder holding `index.html`, `app.css`, `app.js`,
+`data/geography.json` and `data/dist/places.json` copied to `data/places.json`.
+The sync script below builds exactly that layout.
 
 ```bash
 sh scripts/sync-to-sullinslabs.sh            # dry run, shows what differs

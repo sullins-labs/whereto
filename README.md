@@ -65,6 +65,25 @@ downtown and open farmland. Those are flagged `heterogeneous` and the interface
 widens its uncertainty. Fixing it properly means moving to census tracts, which
 is the documented upgrade path.
 
+## Pictures
+
+`site/img/` holds the header drawing, the five place pictures (one strip, in the
+order of the buttons) and the link preview image. The drawing was made with
+ElevenLabs image generation on 2027-01-01; the others are cut from it.
+
+## Physical geography is a separate, static file
+
+`site/data/geography.json` holds county outlines for the map plus distance to
+the coast, elevation range, tree cover, people within reach and distance to the
+nearest big city. `scripts/build_geography.py` writes it from public, keyless
+sources. It is not part of the monthly run because none of it changes monthly.
+
+It exists because the page used to fill those values from the ring. Every
+county got the same ocean score, and "mountains" and "forest" both meant "more
+rural". The page now leaves a priority out rather than derive it that way.
+Crime, doctors, sunshine and state policy have no usable source, so they are not
+offered as priorities at all.
+
 ## Statute is not data
 
 Nobody publishes a machine-readable feed of "does this state tax Social
