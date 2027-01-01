@@ -60,8 +60,9 @@ legend + *{clear:both}
 .four input{padding-inline:10px}
 .more{margin-top:16px}
 .more summary,.about summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--cobalt);font-weight:600;list-style:none;flex-wrap:wrap}
+.about summary{flex-wrap:nowrap}
 .more summary::-webkit-details-marker,.about summary::-webkit-details-marker{display:none}
-.more summary::before,.about summary::before{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.more summary::before,.about summary::before{content:'';flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
 .more[open] > summary::before,.about details[open] > summary::before{transform:rotate(45deg)}
 .more summary span{color:var(--quiet);font-weight:400;font-size:14.5px}
 .q{margin:2px 0 8px;font-size:15px}
