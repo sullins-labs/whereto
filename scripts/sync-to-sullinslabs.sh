@@ -41,10 +41,12 @@ if [ ! -d "$DEST" ]; then
 fi
 
 # src:dest pairs. places.json is the build output and the only file that has
-# to move after a routine ETL run; the other two change only when the app does.
+# to move after a routine ETL run; the others change only when the app does.
 set -- \
   "site/index.html:index.html" \
-  "site/theme-tokens.css:theme-tokens.css" \
+  "site/app.css:app.css" \
+  "site/app.js:app.js" \
+  "site/data/geography.json:data/geography.json" \
   "data/dist/places.json:data/places.json"
 
 changed=0

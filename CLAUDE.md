@@ -8,7 +8,7 @@ touching code, data, or CI here.
 Wheretolive (product name as of 2026-08-17; repo/GitHub name stays `whereto`)
 is a free tool for deciding where to live, built entirely on public federal
 data at zero marginal cost. It is a static-data pipeline (Python ETL, this
-repo, `etl/`) plus a static HTML/JS scoring site (`site/index.html`) — no
+repo, `etl/`) plus a static HTML/JS scoring site (`site/`) — no
 server, no database, no serverless function. Scoring runs client-side, in the
 visitor's browser.
 
@@ -140,11 +140,16 @@ without explicit authorization, published history stays as it is.
   `tests/test_contract_coverage.py` — that test file is the source of truth
   for what's a known gap vs. a regression. Check it before treating either
   field's absence as a new bug.
-- **Raw-score curves for STATIC factors don't affect output.** `percentiles()`
-  only cares about rank order, not the underlying curve shape, so tuning a
-  static factor's raw-score curve is wasted effort unless it changes
-  relative ordering. Don't spend time "improving" a curve without confirming
-  it actually reorders anything.
+- **Most factors score on a fixed 0 to 100 scale, so their curves matter.**
+  Ocean, mountains, trees, space, walkability, city reach, air, weather,
+  school funding and money left over are absolute (see `placeFrom`,
+  `computeFixed` and `scoreAll` in `site/app.js`). Only disaster risk, taxes
+  and local economy are percentiles. "Money left over" tops out at a third of
+  income on purpose: ranking the raw amount sent everyone to the cheapest
+  counties in the country.
+- **Never fill a missing value from the ring or a default.** Unknown stays
+  `null`, drops out of that county's score, and its page says so. Coast,
+  mountain and forest scores were once ring-derived and silently meant nothing.
 - **Netlify credits are a shared, exhaustible resource**, not unlimited CI
   minutes. The account exhausted its monthly credit on 2026-08-18 after
   three production deploys in one day; deploys paused until the next cycle
