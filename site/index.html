@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WhereToLive: find the U.S. counties that fit your life</title>
 <meta name="description" content="Say what matters to you and see which of 3,100 U.S. counties fit best, on a map and in a ranked list. Built on public data. Your answers stay in your browser.">
+<link rel="canonical" href="https://sullinslabs.com/whereto/">
+<meta name="theme-color" content="#0B1633">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sullins Labs">
+<meta property="og:title" content="WhereToLive: find the U.S. counties that fit your life">
+<meta property="og:description" content="Say what matters to you and see which of 3,100 U.S. counties fit best, on a map and in a ranked list.">
+<meta property="og:url" content="https://sullinslabs.com/whereto/">
+<meta property="og:image" content="https://sullinslabs.com/whereto/img/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 </head>
@@ -19,8 +33,11 @@
     <button type="button" class="top-saved" id="openCompare">Saved places <b id="savedCount">0</b></button>
   </div>
   <div class="wrap top-copy">
-    <h1>Where should you live?</h1>
-    <p>Say what matters to you. WhereToLive ranks more than 3,100 U.S. counties to match.</p>
+    <div>
+      <h1>Where should you live?</h1>
+      <p>Say what matters to you. WhereToLive ranks more than 3,100 U.S. counties to match.</p>
+    </div>
+    <img src="img/places.webp" alt="" width="1600" height="298">
   </div>
 </header>
 
@@ -76,12 +93,12 @@
       <fieldset>
         <legend>What kind of place?</legend>
         <p class="hint">Pick as many as you like. None selected means anywhere.</p>
-        <div class="chips" id="kinds">
-          <button type="button" data-v="bigcity">Big city</button>
-          <button type="button" data-v="suburb">Suburb</button>
-          <button type="button" data-v="smallcity">Smaller city</button>
-          <button type="button" data-v="town">Town</button>
-          <button type="button" data-v="rural">Rural</button>
+        <div class="chips pics" id="kinds">
+          <button type="button" data-v="bigcity"><i aria-hidden="true"></i>Big city</button>
+          <button type="button" data-v="suburb"><i aria-hidden="true"></i>Suburb</button>
+          <button type="button" data-v="smallcity"><i aria-hidden="true"></i>Smaller city</button>
+          <button type="button" data-v="town"><i aria-hidden="true"></i>Town</button>
+          <button type="button" data-v="rural"><i aria-hidden="true"></i>Rural</button>
         </div>
       </fieldset>
 

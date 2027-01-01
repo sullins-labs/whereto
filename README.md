@@ -65,6 +65,12 @@ downtown and open farmland. Those are flagged `heterogeneous` and the interface
 widens its uncertainty. Fixing it properly means moving to census tracts, which
 is the documented upgrade path.
 
+## Pictures
+
+`site/img/` holds the header drawing, the five place pictures (one strip, in the
+order of the buttons) and the link preview image. The drawing was made with
+ElevenLabs image generation on 2027-01-01; the others are cut from it.
+
 ## Physical geography is a separate, static file
 
 `site/data/geography.json` holds county outlines for the map plus distance to

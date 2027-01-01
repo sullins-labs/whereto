@@ -46,6 +46,9 @@ set -- \
   "site/index.html:index.html" \
   "site/app.css:app.css" \
   "site/app.js:app.js" \
+  "site/img/places.webp:img/places.webp" \
+  "site/img/kinds.webp:img/kinds.webp" \
+  "site/img/social-card.png:img/social-card.png" \
   "site/data/geography.json:data/geography.json" \
   "data/dist/places.json:data/places.json"
 
@@ -59,10 +62,19 @@ for pair in "$@"; do
     exit 1
   fi
 
+  # Images are compared and copied byte for byte: the line-ending rule below
+  # would corrupt them.
+  case "$src" in
+    *.webp|*.png) binary=1 ;;
+    *) binary=0 ;;
+  esac
+
   # Compare with line endings normalized, so a CRLF/LF difference alone is not
   # reported as a change. site/ is CRLF in git; the deployed copy has been LF.
   # If the source is already LF the sed is a no-op and this is a plain compare.
-  if [ -f "$dst" ] && sed 's/\r$//' "$src" | diff -q - "$dst" >/dev/null 2>&1; then
+  if [ "$binary" = "1" ]; then
+    if cmp -s "$src" "$dst"; then same=1; else same=0; fi
+  elif [ -f "$dst" ] && sed 's/\r$//' "$src" | diff -q - "$dst" >/dev/null 2>&1; then
     same=1
   else
     same=0
@@ -76,8 +88,8 @@ for pair in "$@"; do
   changed=$((changed + 1))
   if [ "$APPLY" = "1" ]; then
     mkdir -p "$(dirname "$dst")"
-    # Write LF, matching what is already committed in the sullinslabs repo.
-    sed 's/\r$//' "$src" > "$dst"
+    # Text is written LF, matching what is already committed in the sullinslabs repo.
+    if [ "$binary" = "1" ]; then cp "$src" "$dst"; else sed 's/\r$//' "$src" > "$dst"; fi
     echo "  copied     ${pair#*:}"
   else
     echo "  would copy ${pair#*:}"
